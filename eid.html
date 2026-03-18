@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak - Wish Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .music-toggle {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .music-label {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .input-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            color: white;
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #nameInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1em;
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        #nameInput:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-generate {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .btn-generate:active {
+            transform: translateY(-1px);
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .btn-generate,
+            .new-wish-btn,
+            .salami-btn,
+            .copy-btn,
+            .music-toggle {
+                padding: 16px 24px;
+                min-height: 48px;
+                min-width: 48px;
+                font-size: 16px;
+            }
+
+            .btn-generate:active,
+            .new-wish-btn:active,
+            .salami-btn:active,
+            .copy-btn:active,
+            .music-toggle:active {
+                transform: scale(0.95);
+            }
+        }
+
+        /* Prevent zoom on input focus for iOS */
+        input, select, textarea, button {
+            font-size: 16px;
+        }
+
+        /* Improve tap targets */
+        button {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .card-container {
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotateX(20deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0);
+            }
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border-radius: 25px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(240,147,251,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .wish-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(79,172,254,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .greeting {
+            font-size: 2.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            animation: fadeIn 0.8s ease 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .name-display {
+            font-size: 1.8em;
+            color: #764ba2;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeIn 0.8s ease 0.5s both;
+        }
+
+        .decorative-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            margin: 20px auto;
+            border-radius: 2px;
+            animation: fadeIn 0.8s ease 0.4s both;
+        }
+
+        .wish-text {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.8;
+            margin: 25px 0;
+            font-style: italic;
+            animation: fadeIn 0.8s ease 0.6s both;
+        }
+
+        .wish-emoji {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .new-wish-btn {
+            margin-top: 25px;
+            padding: 12px 25px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .new-wish-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .salami-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px dashed rgba(102, 126, 234, 0.3);
+        }
+
+        .salami-title {
+            font-size: 1.1em;
+            color: #764ba2;
+            font-weight: 700;
+            margin-bottom: 15px;
+            animation: fadeIn 0.8s ease 0.7s both;
+        }
+
+        .salami-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            animation: fadeIn 0.8s ease 0.8s both;
+        }
+
+        .salami-btn {
+            padding: 12px 15px;
+            border: 2px solid #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .salami-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .bkash-form {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            animation: slideDown 0.4s ease;
+        }
+
+        .bkash-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9em;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(76, 192, 98, 0.2) 0%, rgba(76, 192, 98, 0.1) 100%);
+            border: 2px solid #4cc062;
+            border-radius: 8px;
+            color: #2d7a3e;
+            font-weight: 700;
+            text-align: center;
+            animation: slideDown 0.4s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #999;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #666;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .music-player {
+                top: 10px;
+                right: 10px;
+                gap: 5px;
+            }
+
+            .music-label {
+                display: none;
+            }
+
+            .music-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2em;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .title {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                font-size: 1em;
+                margin-bottom: 20px;
+            }
+
+            .input-section {
+                margin-bottom: 30px;
+            }
+
+            .input-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            #nameInput {
+                padding: 14px 18px;
+                font-size: 16px;
+                border-radius: 12px;
+            }
+
+            .btn-generate {
+                width: 100%;
+                padding: 14px 20px;
+                font-size: 16px;
+            }
+
+            .wish-card {
+                padding: 30px 20px;
+                border-radius: 20px;
+                box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            }
+
+            .greeting {
+                font-size: 1.8em;
+                margin-bottom: 12px;
+            }
+
+            .name-display {
+                font-size: 1.5em;
+                margin-bottom: 15px;
+            }
+
+            .wish-text {
+                font-size: 0.95em;
+                line-height: 1.7;
+                margin: 18px 0;
+            }
+
+            .wish-emoji {
+                font-size: 2.5em;
+                margin: 15px 0;
+            }
+
+            .decorative-line {
+                width: 50px;
+                height: 2px;
+            }
+
+            .new-wish-btn {
+                margin-top: 18px;
+                padding: 11px 20px;
+                font-size: 0.9em;
+                width: 100%;
+            }
+
+            .salami-section {
+                margin-top: 20px;
+                padding-top: 20px;
+            }
+
+            .salami-title {
+                font-size: 1em;
+                margin-bottom: 12px;
+            }
+
+            .salami-options {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .salami-btn {
+                padding: 12px 15px;
+                font-size: 0.88em;
+            }
+
+            .bkash-display {
+                margin-top: 20px;
+                padding: 20px;
+                border-radius: 12px;
+            }
+
+            .bkash-label {
+                font-size: 0.9em;
+                margin-bottom: 8px;
+            }
+
+            .bkash-number {
+                font-size: 1.5em;
+                letter-spacing: 2px;
+                margin: 8px 0;
+            }
+
+            .bkash-instruction {
+                font-size: 0.85em;
+                margin-top: 10px;
+                line-height: 1.5;
+            }
+
+            .copy-btn {
+                margin-top: 12px;
+                padding: 10px 18px;
+                font-size: 0.85em;
+            }
+
+            .copy-success {
+                font-size: 0.8em;
+                margin-top: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .music-player {
+                top: 8px;
+                right: 8px;
+            }
+
+            .music-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1em;
+            }
+
+            .title {
+                font-size: 2em;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                font-size: 0.9em;
+                margin-bottom: 15px;
+            }
+
+            .input-section {
+                margin-bottom: 25px;
+            }
+
+            #nameInput {
+                padding: 12px 16px;
+                font-size: 16px;
+            }
+
+            .btn-generate {
+                padding: 12px 16px;
+                font-size: 15px;
+            }
+
+            .wish-card {
+                padding: 25px 18px;
+                border-radius: 18px;
+            }
+
+            .greeting {
+                font-size: 1.5em;
+                margin-bottom: 10px;
+            }
+
+            .name-display {
+                font-size: 1.3em;
+                margin-bottom: 12px;
+            }
+
+            .wish-text {
+                font-size: 0.9em;
+                line-height: 1.6;
+                margin: 15px 0;
+            }
+
+            .wish-emoji {
+                font-size: 2.2em;
+                margin: 12px 0;
+            }
+
+            .new-wish-btn {
+                margin-top: 15px;
+                padding: 10px 16px;
+                font-size: 0.85em;
+            }
+
+            .salami-title {
+                font-size: 0.95em;
+                margin-bottom: 10px;
+            }
+
+            .salami-options {
+                gap: 8px;
+            }
+
+            .salami-btn {
+                padding: 10px 12px;
+                font-size: 0.85em;
+            }
+
+            .bkash-display {
+                margin-top: 18px;
+                padding: 18px;
+            }
+
+            .bkash-label {
+                font-size: 0.85em;
+                margin-bottom: 6px;
+            }
+
+            .bkash-number {
+                font-size: 1.3em;
+                letter-spacing: 1px;
+                margin: 6px 0;
+                word-break: break-all;
+            }
+
+            .bkash-instruction {
+                font-size: 0.8em;
+                margin-top: 8px;
+            }
+
+            .copy-btn {
+                margin-top: 10px;
+                padding: 9px 16px;
+                font-size: 0.8em;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .title {
+                font-size: 1.8em;
+            }
+
+            .greeting {
+                font-size: 1.3em;
+            }
+
+            .name-display {
+                font-size: 1.1em;
+            }
+
+            .wish-text {
+                font-size: 0.85em;
+            }
+
+            .wish-emoji {
+                font-size: 2em;
+            }
+
+            .bkash-number {
+                font-size: 1.1em;
+            }
+        }
+
+        /* Floating decorative elements */
+        .stars {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* bKash Display Card */
+        .bkash-display {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #00b251 0%, #00a844 100%);
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 178, 81, 0.3);
+            animation: slideDown 0.4s ease;
+        }
+
+        .bkash-label {
+            font-size: 0.95em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+
+        .bkash-number {
+            font-size: 1.8em;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .bkash-instruction {
+            font-size: 0.9em;
+            margin-top: 12px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .copy-success {
+            display: none;
+            color: #fff;
+            font-size: 0.85em;
+            margin-top: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .copy-success.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Player -->
+    <div class="music-player">
+        <span class="music-label">Background Music</span>
+        <button class="music-toggle" id="musicToggle" title="Toggle Music">🎵</button>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <div class="container">
+        <div class="input-section">
+            <h1 class="title">🌙 Eid Mubarak 🌙</h1>
+            <p class="subtitle">Send Beautiful Wishes to Your Loved Ones</p>
+            
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="nameInput" 
+                    placeholder="Enter name..." 
+                    autocomplete="off"
+                >
+                <button class="btn-generate" onclick="generateWish()">Generate</button>
+            </div>
+        </div>
+
+        <div class="card-container" id="cardContainer">
+            <div class="wish-card">
+                <div class="card-content">
+                    <div class="wish-emoji" id="emoji">🌙</div>
+                    <div class="greeting">Eid Mubarak</div>
+                    <div class="name-display" id="nameDisplay"></div>
+                    <div class="decorative-line"></div>
+                    <p class="wish-text" id="wishText"></p>
+
+                    <div class="salami-section">
+                        <div class="salami-title">💝 Send Salami (Bless with Money)</div>
+                        <button class="salami-btn" onclick="toggleWish()" style="width: 100%; margin-bottom: 15px;">Get Different Wish</button>
+                        
+                        <!-- bKash Display Card -->
+                        <div class="bkash-display">
+                            <div class="bkash-label">📱 Send Money via bKash to:</div>
+                            <div class="bkash-number">01973084583</div>
+                            <div class="bkash-instruction">
+                                Open your bKash app → Send Money → Enter this number and amount → Complete transfer
+                            </div>
+                            <button class="copy-btn" onclick="copyBKashNumber()">📋 Copy Number</button>
+                            <div class="copy-success" id="copySuccess">✓ Copied to clipboard!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Extensive collection of beautiful Eid wishes
+        const wishes = [
+            "May the joy and celebration of Eid bring happiness to your heart and peace to your soul. Eid Mubarak!",
+            "On this blessed occasion, may Allah accept all your good deeds and grant you wisdom and strength.",
+            "Wishing you a magical Eid filled with love, laughter, and beautiful moments with your family.",
+            "May your Eid be as sweet as the dates we share and as bright as the moon that guides us.",
+            "Sending you warm wishes as you celebrate the joy of Eid with your loved ones near and far.",
+            "May Allah's blessings illuminate your path and fill your life with endless joy this Eid.",
+            "On this holy occasion, may your heart be filled with the spirit of compassion and kindness.",
+            "Eid brings us together to celebrate faith, family, and forgiveness. Wishing you all the best!",
+            "May this Eid mark a new beginning filled with success, happiness, and endless blessings.",
+            "Celebrate the beauty of togetherness, the warmth of family, and the joy of Eid Mubarak!",
+            "May Allah shower his choicest blessings upon you and your family on this auspicious day.",
+            "Wishing you a joyous Eid celebration surrounded by love, laughter, and good food!",
+            "May the divine blessings of Eid bring peace, prosperity, and happiness into your life.",
+            "On this special day, may you find renewed faith and unwavering hope in Allah's grace.",
+            "Let the spirit of Eid fill your heart with gratitude and your life with endless miracles!",
+            "May your Eid be extraordinary and may all your dreams come true this blessed season!",
+            "Celebrating the victory of good over evil, may your Eid be filled with joy and glory!",
+            "Eid is a time of reflection, gratitude, and celebration. May you experience all three!",
+            "Wishing you the blessings of Eid – love, peace, prosperity, and endless happiness!",
+            "May this Eid strengthen the bonds of family and friendship in your life forever!",
+            "With heartfelt wishes, may your Eid be filled with sweet moments and beautiful memories!",
+            "May Allah accept your prayers and grant you a life full of purpose and happiness!",
+            "Celebrate Eid with joy, share your blessings with others, and spread happiness around!",
+            "On this blessed Eid, may your heart overflow with gratitude and your soul with peace!",
+            "Wishing you an Eid celebration that's as beautiful as your kind heart!",
+            "May the magic of Eid bring miracles into your life and blessings to your home!",
+            "Eid Mubarak! May you always find reasons to smile and celebrate life's beauty!",
+            "May Allah grant you health, wealth, wisdom, and a heart full of love this Eid!",
+            "Celebrating the spirit of togetherness, may Eid bring you closer to your loved ones!",
+            "May your Eid be illuminated with the light of faith and the warmth of family love!",
+            "Wishing you a day filled with delicious food, joyful moments, and countless blessings!",
+            "May Allah's mercy and kindness embrace you and your family on this holy Eid.",
+            "This Eid, may you find peace in your heart and happiness in every moment you celebrate!",
+            "Sending endless love and warmest wishes to you and your family this blessed Eid!",
+            "May the colors of Eid paint your life with vibrant hues of joy and prosperity!",
+            "On this sacred day, may Allah grant you the strength to overcome all challenges ahead.",
+            "Eid is the celebration of faith, hope, and new beginnings. May all three grace your life!",
+            "Wishing you an Eid as beautiful as the faith in your heart and as joyful as your smile!",
+            "May your Eid be filled with precious moments that become cherished memories forever!",
+            "Allah has blessed us with this day to celebrate love, unity, and compassion. Happy Eid!",
+            "May the spirit of Eid bring families closer and hearts warmer with unconditional love!",
+            "Celebrating the beauty of gratitude, may Eid be a reminder of all your blessings!",
+            "Wishing you an Eid where every moment is special and every memory is golden!",
+            "May Allah's divine light guide your path and fill your days with endless happiness!",
+            "This Eid, may you experience the true meaning of togetherness and family bonding!",
+            "Sending heartfelt wishes for an Eid celebration filled with laughter and love!",
+            "May your Eid be sweeter than the finest sweets and brighter than the fullest moon!",
+            "Celebrating with you the joy of faith, family, and the beautiful bonds we share!",
+            "May this Eid bring renewal to your spirit and restoration to your weary soul!",
+            "Wishing you an Eid blessed with peace, prosperity, and purposeful living!"
+        ];
+
+        const emojis = ['🌙', '⭐', '✨', '🎆', '💚', '🌟', '🎉', '✨', '🌺', '🎊'];
+
+        let currentWish = '';
+
+        function generateWish() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (!name) {
+                alert('Please enter a name!');
+                return;
+            }
+
+            // Generate random wish
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            currentWish = randomWish;
+
+            // Update card
+            document.getElementById('nameDisplay').textContent = name;
+            document.getElementById('wishText').textContent = randomWish;
+            document.getElementById('emoji').textContent = randomEmoji;
+
+            // Show card
+            document.getElementById('cardContainer').style.display = 'block';
+
+            // Scroll to card
+            setTimeout(() => {
+                document.getElementById('cardContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function toggleWish() {
+            const currentIndex = wishes.indexOf(currentWish);
+            let newWish = wishes[Math.floor(Math.random() * wishes.length)];
+            
+            // Ensure different wish
+            while (newWish === currentWish && wishes.length > 1) {
+                newWish = wishes[Math.floor(Math.random() * wishes.length)];
+            }
+
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            currentWish = newWish;
+            document.getElementById('wishText').textContent = newWish;
+            document.getElementById('emoji').textContent = randomEmoji;
+        }
+
+        function copyBKashNumber() {
+            const bkashNumber = '01973084583';
+            navigator.clipboard.writeText(bkashNumber).then(() => {
+                const copySuccess = document.getElementById('copySuccess');
+                copySuccess.classList.add('show');
+                setTimeout(() => {
+                    copySuccess.classList.remove('show');
+                }, 2000);
+            }).catch(() => {
+                alert('Could not copy number. Please copy manually: ' + bkashNumber);
+            });
+        }
+
+        // Allow Enter key to generate wish
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateWish();
+            }
+        });
+
+        // Create floating stars background
+        function createStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'stars';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.opacity = Math.random() * 0.5 + 0.5;
+                star.style.animation = `float ${3 + Math.random() * 4}s ease-in-out infinite`;
+                document.body.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        // Add floating animation for stars
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+                25% { transform: translateY(-20px) translateX(10px); opacity: 0.8; }
+                50% { transform: translateY(-40px) translateX(-10px); opacity: 0.5; }
+                75% { transform: translateY(-20px) translateX(10px); opacity: 0.8; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Music Player - Generate beautiful Eid music
+        const audioElement = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isPlaying = false;
+
+        // Create a beautiful Eid-themed melody using Web Audio API
+        function createEidMelody() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const notes = [
+                { freq: 523.25, duration: 0.4 },  // C5
+                { freq: 587.33, duration: 0.4 },  // D5
+                { freq: 659.25, duration: 0.4 },  // E5
+                { freq: 783.99, duration: 0.8 },  // G5
+                { freq: 659.25, duration: 0.4 },  // E5
+                { freq: 587.33, duration: 0.4 },  // D5
+                { freq: 523.25, duration: 0.8 },  // C5
+                { freq: 392.00, duration: 0.4 },  // G4
+                { freq: 440.00, duration: 0.8 },  // A4
+            ];
+
+            let time = audioContext.currentTime;
+
+            notes.forEach(note => {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+
+                osc.frequency.value = note.freq;
+                osc.type = 'sine';
+
+                gain.gain.setValueAtTime(0.3, time);
+                gain.gain.exponentialRampToValueAtTime(0.01, time + note.duration);
+
+                osc.start(time);
+                osc.stop(time + note.duration);
+
+                time += note.duration;
+            });
+        }
+
+        musicToggle.addEventListener('click', function() {
+            if (!isPlaying) {
+                try {
+                    createEidMelody();
+                    musicToggle.textContent = '🎵';
+                    musicToggle.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                    musicToggle.style.color = 'white';
+                    isPlaying = true;
+                    setTimeout(() => { isPlaying = false; }, 10000);
+                } catch (e) {
+                    alert('Please allow audio permissions to play music');
+                }
+            }
+        });
+
+        // Auto-play a note when page loads
+        setTimeout(() => {
+            if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                osc.frequency.value = 523.25;
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                osc.start(audioContext.currentTime);
+                osc.stop(audioContext.currentTime + 0.3);
+            }
+        }, 500);
+    </script>
+</body>
+</html>
